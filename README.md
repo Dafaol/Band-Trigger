@@ -15,6 +15,8 @@
 
 Band Trigger turns your smartband’s media buttons into controls for your Android phone. Use your wrist to switch on a light, wake your PC, start a GPS trip or check how much fuel is left in your motorcycle. The phone runs the action and updates the information shown on the band’s media screen.
 
+---
+
 ### ✨ Automations
 
 - **Smart home webhooks.** Send HTTP requests to a local device, Home Assistant, IFTTT or another service that accepts webhooks.
@@ -25,6 +27,8 @@ Band Trigger turns your smartband’s media buttons into controls for your Andro
 - **Folders and custom order.** Organize automations into folders and drag items into the order you want to browse them on the band.
 - **Status on your wrist.** The app updates the media title with feedback such as `[ ON ]` or `[ OFF ]`. With **Hijack Band Focus** enabled, Band Trigger can reclaim the media controls when another player is paused.
 - **Experimental hardware actions.** Trigger the phone camera or start an audio recording using the band’s media controls.
+
+---
 
 ### ⛽ Fuel Tracker
 
@@ -56,9 +60,13 @@ Fuel Tracker uses the **phone’s GPS** to track rides and the **motorcycle’s 
 
 **New in v1.9.1:** **Cancel** and **Confirm Save** stay visible when the manual trip option appears. **Save Config** recognizes odometer increases of `0.1 km`. Manual history logging is selected by default, including for adjustments under `1 km`. Saving the displayed reading unchanged preserves the underlying GPS precision.
 
+---
+
 ### ⌚ Compatibility
 
 Developed and primarily tested with the **Samsung Galaxy Fit3**. Band Trigger installs on the **Android phone** and uses the wearable’s standard media controls. The same approach supports other smartbands and smartwatches that expose compatible controls. Available buttons, displayed text and vibration behavior can vary by device.
+
+---
 
 ### 🛠️ Installation and everyday use
 
@@ -70,6 +78,8 @@ Developed and primarily tested with the **Samsung Galaxy Fit3**. Band Trigger in
 
 [Smart Home Setup Tutorial](docs/SMART_HOME.md)
 
+---
+
 ### 💻 Technical overview
 
 - **Android UI.** Native Kotlin with `Settings`, `Automations` and `About` fragments, `ViewPager2` navigation, and `RecyclerView` with `ItemTouchHelper` for drag-and-drop ordering.
@@ -77,11 +87,15 @@ Developed and primarily tested with the **Samsung Galaxy Fit3**. Band Trigger in
 - **Calendar.** Android `WorkManager` schedules background sync with the local `CalendarContract` provider.
 - **Fuel data.** The phone handles GPS tracking and calculations. `SharedPreferences` stores settings and counters, monthly `trips_YYYY_MM.json` files hold trip history, and native `Canvas` charts display statistics.
 
+---
+
 ### ☕ Support the project
 
 Band Trigger is an independent project. Feature suggestions and feedback from people using other wearables are welcome.
 
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/dafaolcreations)
+
+---
 
 ---
 
@@ -93,6 +107,8 @@ Band Trigger is an independent project. Feature suggestions and feedback from pe
 
 O Band Trigger transforma os botões de mídia da smartband em controles para o celular Android. Pelo pulso, você pode acender uma lâmpada, ligar o PC, iniciar uma viagem por GPS ou consultar a autonomia da moto. O celular executa a ação e atualiza as informações na tela de mídia da pulseira.
 
+---
+
 ### ✨ Automações
 
 - **Webhooks para casa inteligente.** Envie requisições HTTP para um dispositivo na rede local, Home Assistant, IFTTT ou outro serviço que aceite webhooks.
@@ -103,6 +119,8 @@ O Band Trigger transforma os botões de mídia da smartband em controles para o 
 - **Pastas e ordem personalizada.** Agrupe automações em pastas e arraste os itens para definir a ordem em que aparecem na pulseira.
 - **Estado da automação no pulso.** O app atualiza o título da mídia com indicações como `[ ON ]` e `[ OFF ]`. Com **Hijack Band Focus** ativado, o Band Trigger pode reassumir os controles quando outro player é pausado.
 - **Recursos experimentais de hardware.** Acione a câmera do celular ou inicie uma gravação de áudio pelos controles de mídia da pulseira.
+
+---
 
 ### ⛽ Fuel Tracker
 
@@ -134,9 +152,13 @@ O Fuel Tracker usa o **GPS do celular** para acompanhar as viagens e o **odômet
 
 **Novidade da v1.9.1:** os botões **Cancel** e **Confirm Save** ficam visíveis quando aparece a opção de registrar uma viagem manual. O **Save Config** reconhece aumentos de `0,1 km`, e o lançamento no histórico vem marcado por padrão, inclusive para ajustes menores que `1 km`. Salvar a mesma leitura exibida preserva a precisão original do GPS.
 
+---
+
 ### ⌚ Compatibilidade
 
 Desenvolvido e testado principalmente com a **Samsung Galaxy Fit3**. O Band Trigger é instalado **no celular Android** e usa os controles de mídia da pulseira. Esse funcionamento permite usar outras smartbands e smartwatches com controles compatíveis. Os botões disponíveis, o texto exibido e a vibração podem variar conforme o modelo.
+
+---
 
 ### 🛠️ Instalação e uso
 
@@ -148,12 +170,16 @@ Desenvolvido e testado principalmente com a **Samsung Galaxy Fit3**. O Band Trig
 
 [Tutorial de casa inteligente](docs/SMART_HOME.md)
 
+---
+
 ### 💻 Visão técnica
 
 - **Interface Android.** Kotlin nativo, com fragments para `Settings`, `Automations` e `About`, navegação por `ViewPager2` e reordenação por arrastar com `RecyclerView` e `ItemTouchHelper`.
 - **Controles da pulseira.** O `MediaService` em primeiro plano recebe comandos pela `MediaSession` do Android e atualiza o visor por meio de `MediaMetadata`. O acesso às notificações auxilia na retomada automática dos controles de mídia.
 - **Agenda.** O `WorkManager` agenda a sincronização periódica dos eventos locais pelo `CalendarContract`.
 - **Dados do Fuel Tracker.** O celular faz o rastreamento GPS e os cálculos. As configurações e os contadores ficam em `SharedPreferences`, o histórico usa arquivos mensais `trips_YYYY_MM.json` e os gráficos são desenhados em `Canvas` nativo.
+
+---
 
 ### ☕ Apoie o projeto
 
