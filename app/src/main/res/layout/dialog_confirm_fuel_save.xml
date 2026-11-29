@@ -174,23 +174,23 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/switchLogManualTrip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Log +0.0 km to Trip History (Manual)"
+            android:textColor="#FFB74D"
+            android:textSize="12sp"
+            android:visibility="gone"
+            app:thumbTint="@color/bottom_nav_colors" />
+
         <!-- Botões -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:orientation="horizontal">
-
-            <com.google.android.material.switchmaterial.SwitchMaterial
-                android:id="@+id/switchLogManualTrip"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Log +0.0 km to Trip History (Manual)"
-                android:textColor="#FFB74D"
-                android:textSize="12sp"
-                android:visibility="gone"
-                app:thumbTint="@color/bottom_nav_colors" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCancelConfirmSave"

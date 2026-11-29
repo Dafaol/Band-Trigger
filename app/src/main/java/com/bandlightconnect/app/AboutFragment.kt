@@ -845,7 +845,9 @@ class AboutFragment : Fragment() {
             val newMinSpeed = (editMinPeakSpeed.text.toString().replace(",", ".").toFloatOrNull() ?: 15.0f).coerceAtLeast(0.0f)
 
             val oldOdo = sharedPrefs.getFloat("FUEL_ODOMETER", 0.0f)
-            val newOdo = editOdometer.text.toString().replace(",", ".").toFloatOrNull() ?: oldOdo
+            val enteredOdo = editOdometer.text.toString().replace(",", ".").toFloatOrNull()
+            val displayedOdo = String.format(Locale.US, "%.1f", oldOdo).toFloat()
+            val newOdo = if (enteredOdo == displayedOdo) oldOdo else enteredOdo ?: oldOdo
 
             if (oldOdo > 0f && newOdo < oldOdo) {
                 editOdometer.setText(String.format(Locale.US, "%.1f", oldOdo))
@@ -870,7 +872,7 @@ class AboutFragment : Fragment() {
             val oldLiters = sharedPrefs.getFloat("FUEL_CURRENT_LITERS", newCap)
             var previewLiters = oldLiters
             var previewTrip = sharedPrefs.getFloat("FUEL_TRIP_KM", 0.0f)
-            val deltaKm = if (oldOdo > 0f && abs(newOdo - oldOdo) >= 0.1f) (newOdo - oldOdo) else 0.0f
+            val deltaKm = if (oldOdo > 0f && newOdo - oldOdo >= 0.05f) newOdo - oldOdo else 0.0f
 
             if (deltaKm > 0f) {
                 val litersDelta = deltaKm / newAvg
@@ -910,7 +912,7 @@ class AboutFragment : Fragment() {
             if (deltaKm >= 0.05f) {
                 switchLogManual.visibility = View.VISIBLE
                 switchLogManual.text = String.format(Locale.US, "Log +%.1f km to Trip History (Manual)", deltaKm)
-                switchLogManual.isChecked = deltaKm >= 1.0f
+                switchLogManual.isChecked = true
             } else {
                 switchLogManual.visibility = View.GONE
             }
